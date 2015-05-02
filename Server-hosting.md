@@ -9,8 +9,8 @@ Even if you don't want / can't use the JK2MV clientside, hosting your server wit
 * Fixes all known security holes and a lot of other bugs.
 * No library workarounds / additional library installation needed on linux.
 * Native 64 bit support.
-* Compatible to legacy clients.
-* Compatible to most modifications.
+* Compatible with legacy clients.
+* Compatible with most modifications.
 * You can use a dedicated server on MacOSX. There never has been a dedicated server for MacOSX before.
 * More secure executable due to support for DEP / ASLR.
 * Easy to compile by yourself.
