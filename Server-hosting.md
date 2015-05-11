@@ -16,7 +16,7 @@ Even if you don't want / can't use the JK2MV clientside, hosting your server wit
 * Easy to compile by yourself.
 
 # HTTP Downloads
-JK2MV extends JK2's download system by HTTP-Downloads. These are way faster than the regular and now considered legacy (but still fully supported) UDP-Downloads. However, it works over HTTP so you need a server to actually provide this functionality. JK2MV makes this step very easy for you. It has an HTTP-Server integrated. It works exactly the same way sv_allowdownload did except that it is way faster. Have a look at mv_httpdownloads and mv_httpserverport for more information.
+JK2MV extends JK2's download system by HTTP-Downloads. These are way faster than the regular and now considered legacy (but still fully supported) UDP-Downloads. However, it works over HTTP so you need a server to actually provide this functionality. JK2MV makes this step very easy for you. It has an HTTP-Server integrated. It works exactly the same way sv_allowdownload did except that it is way faster. Have a look at mv_httpdownloads and mv_httpserverport for more information. _Clients on your server also need JK2MV for this to actually work, of course._
 
 # Cvars
 The following is an explanation of cvars newly introduced in JK2MV. 
