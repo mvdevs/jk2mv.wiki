@@ -66,6 +66,7 @@ Removes all blaster missiles from the game before hitting the engine limit to pr
 **mv_blockchargejump**  
 Valid values: "1", "0"  
 Default value: "1"  
+Blocks a hack which can be used to jump higher then normally possible.
 
 **mv_blockspeedhack**  
 Valid values: "1", "0"  
