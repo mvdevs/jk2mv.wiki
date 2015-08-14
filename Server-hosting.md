@@ -67,4 +67,9 @@ Removes all blaster missiles from the game before hitting the engine limit to pr
 Valid values: "1", "0"  
 Default value: "1"  
 
+**mv_blockspeedhack**  
+Valid values: "1", "0"  
+Default value: "1"  
+Blocks the speedhack which can be used to run faster.
+
 _As an experienced player you may have noticed that the list for cvars for security bugs is not complete. (q3dirtrav for example). This is due to the lack of need for them. All of these bugs listed above could be fixed in a better way inside the game module. So you could turn off JK2MV's fix and use the fix of the mod you are using._
