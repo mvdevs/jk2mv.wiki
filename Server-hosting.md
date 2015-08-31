@@ -34,9 +34,10 @@ Default value: "0"
 Switches http downloads on and off.
 
 **mv_httpserverport**  
-Valid values: 0-65535  
+Valid values: 0-65535 (TCP Port), Any URL (http://...)  
 Default value: "0"  
-Decides on which TCP port the builtin HTTP-Server will listen on. If set to zero it will automatically choose a port between 18200 and 18215, trying every single one till it finds an unused port. Make sure that this port is opened in your firewall / NAT just like the "normal" JK2 port.
+If a number is provided it decides on which TCP port the builtin HTTP-Server will listen on. If set to zero it will automatically choose a port between 18200 and 18215, trying every single one till it finds an unused port. Make sure that this port is opened in your Firewall / NAT.  
+Since JK2MV 1.1 external HTTP Servers are supported. The URL should point to the GameData directory of your file server. Note that clients also need at least JK2MV 1.1 in case you are using a URL. Older JK2MV versions will not detect the availability of HTTP Downloads in this case. 
 
 **mv_fixnamecrash**  
 Valid values: "1", "0"  
