@@ -1,4 +1,4 @@
-_This pages goal is only to explain what's different in JK2MV and is not intended to be a full documentation of how to host a server. You can have a look at [this guide](http://www.chopshopservers.com/education/homeserver.htm) or search for yourself to get more detailed information. The original dedicated server release from ravensoft also contains some information._
+_This pages goal is only to explain what's different in JK2MV and is not intended to be a full documentation of how to host a server._
 
 Hosting a server is - at least nearly - the same it was with original JK2 versions.
 To host a server with JK2MV you can either use the client or the dedicated server executable.
