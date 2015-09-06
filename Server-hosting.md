@@ -18,6 +18,28 @@ Even if you don't want / can't use the JK2MV clientside, hosting your server wit
 # HTTP Downloads
 JK2MV extends JK2's download system by HTTP-Downloads. These are way faster than the regular and now considered legacy (but still fully supported) UDP-Downloads. However, it works over HTTP so you need a server to actually provide this functionality. JK2MV makes this step very easy for you. It has an HTTP-Server integrated. It works exactly the same way sv_allowdownload did except that it is way faster. Have a look at mv_httpdownloads and mv_httpserverport for more information. _Clients on your server also need JK2MV for this to actually work, of course._
 
+## Reflists
+You can block and/or force referencing (referenced file = file a client is asked to download) specific pk3 files. By default, JK2 decides whether a file should be referenced or not by it's usage. For example, a map ffa_bigmap.pk3 is only referenced if it's currently running. However, you may have pk3 files you never want to be downloaded, or e.g. files which contain new saber sounds which - by default - aren't referenced by the server but you still want your clients to download them. This is where JK2MV's reflists are very helpful.
+
+**ref_whitelist.txt**  
+If this file is found in base or in your current fs_game directory only files listed in it are ever going to be referenced.
+
+**ref_blacklist.txt**  
+If this file is found in base or in your current fs_game directory all files except for the ones listed in it can be referenced.
+
+**ref_forcelist.txt**  
+If this file is found in base or in your current fs_game directory pk3 files listed in it are always referenced, no matter whether they are in use or not. Please note that clients are never forced to download the file. They can always deny to download it.
+
+An example list:
+```
+base/ffa_bigmap.pk3
+base/ffa_tmbj.pk3
+DS-Online/clientside.pk3
+```
+
+You can use all of these files together. However, you should avoid using ref_whitelist and ref_blacklist together.
+You can view the currently referenced files of your server with the sv_referencedPakNames cvar.
+
 # Cvars
 The following is an explanation of cvars newly introduced in JK2MV. 
 
