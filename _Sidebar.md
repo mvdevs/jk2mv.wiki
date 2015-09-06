@@ -1,5 +1,5 @@
 **JK2MV**
-* [[What is JK2MV]]
+* [[Home]]
 
 **Client**
 
