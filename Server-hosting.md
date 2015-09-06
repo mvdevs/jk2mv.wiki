@@ -21,79 +21,132 @@ JK2MV extends JK2's download system by HTTP-Downloads. These are way faster than
 ## Reflists
 You can block and/or force referencing (referenced file = file a client is asked to download) specific pk3 files. By default, JK2 decides whether a file should be referenced or not by it's usage. For example, a map ffa_bigmap.pk3 is only referenced if it's currently running. However, you may have pk3 files you never want to be downloaded, or e.g. files which contain new saber sounds which - by default - aren't referenced by the server but you still want your clients to download them. This is where JK2MV's reflists are very helpful.
 
-**ref_whitelist.txt**  
-If this file is found in base or in your current fs_game directory only files listed in it are ever going to be referenced.
+<dl>
+  <dt>ref_whitelist.txt</dt>
+  <dd>If this file is found in base or in your current fs_game directory only files listed in it are ever going to be referenced.</dd>
 
-**ref_blacklist.txt**  
-If this file is found in base or in your current fs_game directory all files except for the ones listed in it can be referenced.
+  <dt>ref_blacklist.txt</dt>
+  <dd>If this file is found in base or in your current fs_game directory all files except for the ones listed in it can be referenced.</dd>
 
-**ref_forcelist.txt**  
-If this file is found in base or in your current fs_game directory pk3 files listed in it are always referenced, no matter whether they are in use or not. Please note that clients are never forced to download the file. They can always deny to download it.
+  <dt>ref_forcelist.txt</dt>
+  <dd>If this file is found in base or in your current fs_game directory pk3 files listed in it are always referenced, no matter whether they are in use or not. Please note that clients are never forced to download the file. They can always deny to download it.</dd>
+</dl>
 
-An example list:
+A example list:
 ```
 base/ffa_bigmap.pk3
 base/ffa_tmbj.pk3
 DS-Online/clientside.pk3
 ```
-
 You can use all of these files together. However, you should avoid using ref_whitelist and ref_blacklist together.
 You can view the currently referenced files of your server with the sv_referencedPakNames cvar.
 
 # Cvars
-The following is an explanation of cvars newly introduced in JK2MV. 
+The following is an explanation of serverside cvars newly introduced in JK2MV. 
 
-**mv_serverversion**  
-Valid values: "auto", "1.04", "1.03", "1.02"  
-Default value: "1.04"  
-Decides which gameversion the server will run on.
-"auto" will host a 1.04 server if assets5.pk3 is found, 1.03 if assets2.pk3 is available and if only assets0.pk3 and assets1.pk3 can be found it will host a 1.02 server.
-_Make sure you have only mods compatible with the hosted gameversion in your base/mod directory. The dedicated server expects you to know what you are doing._
+<dl>
+  <dt>mv_serverversion</dt>
+  <dd>
+    Valid values: "auto", "1.04", "1.03", "1.02"<br>
+    Default value: "1.04"
+  </dd>
+  <dd>
+    Decides which gameversion the server will run on.
+    "auto" will host a 1.04 server if assets5.pk3 is found, 1.03 if
+    assets2.pk3 is available and if only assets0.pk3 and assets1.pk3 can be found it will host a 1.02 server.
+    <em>Make sure you have only mods compatible with the hosted gameversion in your base/mod directory.
+    The dedicated server expects you to know what you are doing.</em>
+  </dd>
 
-**mv_httpdownloads**  
-Valid values: "1", "0"  
-Default value: "0"  
-Switches http downloads on and off.
+  <dt>mv_httpdownloads</dt>
+  <dd>
+    Valid values: "1", "0"<br>
+    Default value: "0"
+  </dd>
+  <dd>
+    Switches http downloads on and off.
+  </dd>
 
-**mv_httpserverport**  
-Valid values: 0-65535 (TCP Port), Any URL (http://...)  
-Default value: "0"  
-If a number is provided it decides on which TCP port the builtin HTTP-Server will listen on. If set to zero it will automatically choose a port between 18200 and 18215, trying every single one till it finds an unused port. Make sure that this port is opened in your Firewall / NAT.  
-Since JK2MV 1.1 external HTTP Servers are supported. The URL should point to the GameData directory of your file server. Note that clients also need at least JK2MV 1.1 in case you are using a URL. Older JK2MV versions will not detect the availability of HTTP Downloads in this case. 
+  <dt>mv_httpserverport</dt>
+  <dd>
+    Valid values: 0-65535 (TCP Port), Any URL (http://...)<br>
+    Default value: "0"
+  </dd>
+  <dd>
+    If a number is provided it decides on which TCP port the builtin HTTP-Server will listen on.
+    If set to zero it will automatically choose a port between 18200 and 18215, trying every
+    single one till it finds an unused port. Make sure that this port is opened in your Firewall / NAT.  
+    Since JK2MV 1.1 external HTTP Servers are supported. The URL should point to the GameData
+    directory of your file server. Note that clients also need at least JK2MV 1.1 in case you are using a URL.
+    Older JK2MV versions will not detect the availability of HTTP Downloads in this case. 
+  </dd>
 
-**mv_fixnamecrash**  
-Valid values: "1", "0"  
-Default value: "1"  
-Blocks the use of chars from the extended ASCII table which can cause a crash if used correctly.
+  <dt>mv_fixnamecrash</dt>
+  <dd>
+    Valid values: "1", "0"<br>
+    Default value: "1"
+  </dd>
+  <dd>
+    Blocks the use of chars from the extended ASCII table which can cause a crash if used correctly.
+  </dd>
 
-**mv_fixforcecrash**  
-Valid values: "1", "0"  
-Default value: "1"  
-Blocks the use of malformed forceconfig strings which can cause a crash if used correctly.
+  <dt>mv_fixforcecrash</dt>
+  <dd>
+    Valid values: "1", "0"<br>
+    Default value: "1"
+  </dd>
+  <dd>
+    Blocks the use of malformed forceconfig strings which can cause a crash if used correctly.
+  </dd>
 
-**mv_fixgalaking**  
-Valid values: "1", "0"  
-Default value: "1"  
-Blocks the use of "galak_mech" as a playermodel on the serverside so legacy clients will not crash. Only useful in 1.02 mode.
+  <dt>mv_fixgalaking</dt>
+  <dd>
+    Valid values: "1", "0"<br>
+    Default value: "1"
+  </dd>
+  <dd>
+    Blocks the use of "galak_mech" as a playermodel on the serverside so legacy clients will not crash.
+    Only useful in 1.02 mode.
+  </dd>
+  
+  <dt>mv_fixbrokenmodels</dt>
+  <dd>
+    Valid values: "1", "0"<br>
+    Default value: "1"
+  </dd>
+  <dd>
+    Blocks the use of "kyle/fpls" and "morgan" as a playermodel. These models have invisible
+    parts and thus are some kind of ghosting.
+    Only useful in 1.02 mode.
+  </dd>
 
-**mv_fixbrokenmodels**  
-Valid values: "1", "0"  
-Default value: "1"  
-Blocks the use of "kyle/fpls" and "morgan" as a playermodel. These models have invisible parts and thus are some kind of ghosting. Only useful in 1.02 mode.
+  <dt>mv_fixturretcrash</dt>
+  <dd>
+    Valid values: "1", "0"<br>
+    Default value: "1"
+  </dd>
+  <dd>
+    Removes all blaster missiles from the game before hitting the engine limit to prevent
+    players from crashing a server with the turret/sentry.
+  </dd>
 
-**mv_fixturretcrash**  
-Valid values: "1", "0"  
-Default value: "1"  
-Removes all blaster missiles from the game before hitting the engine limit to prevent players from crashing a server with the turret/sentry.
+  <dt>mv_blockchargejump</dt>
+  <dd>
+    Valid values: "1", "0"<br>
+    Default value: "1"
+  </dd>
+  <dd>
+    Blocks a hack which can be used to jump higher then normally possible.
+  </dd>
 
-**mv_blockchargejump**  
-Valid values: "1", "0"  
-Default value: "1"  
-Blocks a hack which can be used to jump higher then normally possible.
-
-**mv_blockspeedhack**  
-Valid values: "1", "0"  
-Default value: "1"  
-Blocks the speedhack which can be used to run faster.
+  <dt>mv_blockspeedhack</dt>
+  <dd>
+    Valid values: "1", "0"<br>
+    Default value: "1"
+  </dd>
+  <dd>
+    Blocks the speedhack which can be used to run faster.
+  </dd>
+</dl>
 
 _As an experienced player you may have noticed that the list for cvars for security bugs is not complete. (q3dirtrav for example). This is due to the lack of need for them. All of these bugs listed above could be fixed in a better way inside the game module. So you could turn off JK2MV's fix and use the fix of the mod you are using._
