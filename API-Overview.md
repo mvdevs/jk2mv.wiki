@@ -71,3 +71,4 @@ void MVAPI_AfterInit(void) {
 ```
 As you can see, the highest supported API-Level is stored in arg11 on a GAME_INIT call. Your return value to this call should be MV_APILEVEL. The value of arg11 is undefined in legacy JK2 versions, this is why the `if (!trap_Cvar_VariableIntegerValue("mv_apienabled"))` part is needed.
 You can't use any MV-API SysCalls during a GAME_INIT call because the engine unlocks them just after receiving the return value. For this purpose you can use the MVAPI_AFTER_INIT vmCall which is triggered just after GAME_INIT has finished.
+**There is one exception**: The MVAPI_GET_VERSION SysCall, which can be called everywhere and at any time. This is exception exists because multi-version QVM's need it very early to determine the currently running JK2 version. Thus, MVAPI_GET_VERSION is not part of any API-Level.
