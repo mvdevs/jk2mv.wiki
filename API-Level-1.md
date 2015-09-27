@@ -7,7 +7,7 @@ Minimum required JK2MV version: 1.1
 Definition: qboolean trap_MVAPI_ControlFixes(mvfix_t fixes);  
 Syscall Number: 703 (asm: -704)  
 
-Turns exploit fixes in the engine on and off. This can be used to implement better fixes then what is possible from on the engines scope. _fixes_ is a bitvalue field which is expected to be a list of OR conjugated mvfix_t entrys. Every call to this syscall overwrites previous calls.
+Turns exploit fixes in the engine on and off. This can be used to implement better fixes then what is possible from on the engines scope. _fixes_ is a bitvalue field which is expected to be a list of OR conjugated mvfix_t entrys. Every call to this function overwrites previous calls.
 
 Example:
 ```C
