@@ -24,7 +24,7 @@ This example code switches the engine fixes for galaking and broken models off.
 Syscall Number: 704 (asm: -705)  
 Modules: game, cgame, ui  
 
-Get the currently running gameversion from the engine. This is only useful if your mod is based on the mvsdk.  
+Get the currently running gameversion from the engine. This is only useful if your mod is based on the mvsdk.
 Returns qfalse on success and qtrue on failure.
 
 **MVAPI_SEND_CONNECTIONLESSPACKET**  
@@ -33,7 +33,7 @@ Syscall Number: 700 (asm: -701)
 Module: game  
 
 Sends an UDP _message_ to the given _addr_.
-Returns qfalse on success and qtrue on failure.   
+Returns qfalse on success and qtrue on failure.  
 
 Example:
 ```C
