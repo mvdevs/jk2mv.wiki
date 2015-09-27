@@ -6,7 +6,7 @@ Minimum required JK2MV version: 1.1
 **MVAPI_CONTROL_FIXES**  
 `qboolean trap_MVAPI_ControlFixes(mvfix_t fixes);`  
 Syscall Number: 703 (asm: -704)  
-Restriction: game, cgame  
+Modules: game, cgame  
 
 Turns exploit fixes in the engine on and off. This can be used to implement better fixes then what is possible from on the engines scope. _fixes_ is a bitvalue field which is expected to be a list of OR conjugated mvfix_t entrys. Every call to this function overwrites previous calls.
 Returns qfalse on success and qtrue on failure.
@@ -22,7 +22,7 @@ This example code switches the engine fixes for galaking and broken models off.
 **MVAPI_GET_VERSION**  
 `mvversion_t trap_MVAPI_GetVersion(void);`  
 Syscall Number: 704 (asm: -705)  
-Restriction: game, cgame, ui  
+Modules: game, cgame, ui  
 
 Get the currently running gameversion from the engine. This is only useful if your mod is based on the mvsdk.  
 Returns qfalse on success and qtrue on failure.
@@ -30,7 +30,7 @@ Returns qfalse on success and qtrue on failure.
 **MVAPI_SEND_CONNECTIONLESSPACKET**  
 `qboolean trap_MVAPI_SendConnectionlessPacket(const mvaddr_t *addr, const char *message);`  
 Syscall Number: 700 (asm: -701)  
-Restriction: game  
+Module: game  
 
 Sends an UDP _message_ to the given _addr_.
 Returns qfalse on success and qtrue on failure.   
