@@ -2,7 +2,7 @@
 [Header File](https://github.com/mvdevs/jk2mv/blob/d1cb7a6c2a233f8f5f3b10578d9e8f2e1706cad3/src/api/mvapi.h)  
 Minimum required JK2MV version: 1.1
 
-# Syscalls
+# Functions
 **MVAPI_CONTROL_FIXES**  
 `qboolean trap_MVAPI_ControlFixes(mvfix_t fixes);`  
 Syscall Number: 703 (asm: -704)  
@@ -45,5 +45,42 @@ addr.port = 12345;
 
 if (trap_MVAPI_SendConnectionlessPacket(&addr, "hello world")) {
 	G_Printf("Error sending connectionless packet.\n");
+}
+```
+
+**MVAPI_GET_CONNECTIONLESSPACKET**  
+`qboolean trap_MVAPI_GetConnectionlessPacket(mvaddr_t *addr, char *buf, unsigned int bufsize);`  
+Syscall Number: 701 (asm: -702)  
+Module: game  
+
+Get the content of a connectionless packet. Only valid during a `MVAPI_RECV_CONNECTIONLESSPACKET` VMCall. Returns qfalse on success and qtrue on failure.
+
+```C
+int vmMain( int command, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11  ) {
+	switch ( command ) {
+	...
+	case MVAPI_RECV_CONNECTIONLESSPACKET:
+		MVAPI_ReceiveConnectionlessPacket();
+		return 0;
+	}
+
+	return -1;
+}
+
+void MVAPI_ReceiveConnectionlessPacket(void) {
+	mvaddr_t addr;
+	char message[256];
+	
+	if (trap_MVAPI_GetConnectionlessPacket(&addr, message, sizeof(message))) {
+		G_Printf("Error receiving connectionless packet.\n");
+		return;
+	}
+	
+	G_Printf("connectionless packet %s received", message);
+	if (addr.type == MV_IPV4) {
+		G_Printf(" from %i.%i.%i.%i:%i.\n", (int)addr.ip.v4[0], (int)addr.ip.v4[1], (int)addr.ip.v4[2], (int)addr.ip.v4[3], (int)addr.port);
+	} else {
+		G_Printf(".\n");
+	}
 }
 ```
