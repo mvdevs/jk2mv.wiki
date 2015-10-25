@@ -7,6 +7,9 @@
 **Server**
 * [[Server hosting]]
 
+**Modding**
+* [[Dynamic Glow Shaders]]
+
 **Development**
 * [[API Overview]]
   * [[API Level 1]]
