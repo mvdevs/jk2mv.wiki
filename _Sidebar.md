@@ -9,6 +9,7 @@
 
 **Modding**
 * [[Dynamic Glow Shaders]]
+* [[MV Shaders]]
 
 **Development**
 * [[API Overview]]
