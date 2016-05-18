@@ -38,4 +38,13 @@
     1: shift is required to open the console but not to close it.<br>
     2: shift is required to both, open and to close the console.
   </dd>
+
+  <dt>mv_saberGlow</dt>
+  <dd>
+    Valid values: "0", "1"<br>
+    Default value: "1"
+  </dd>
+  <dd>
+    Enable / Disable dynamic glow on saber shaders. Turn off if it breaks your custom saber model.
+  </dd>
 </dl>
