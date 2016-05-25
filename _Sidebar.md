@@ -2,6 +2,7 @@
 * [[Home]]
 
 **Client**
+* [[Commands and Keybindings]]
 * [[Cvars]]
 
 **Server**
