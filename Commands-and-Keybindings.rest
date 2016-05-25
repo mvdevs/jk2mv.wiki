@@ -1,0 +1,14 @@
+Commands
+========
+
+minimize
+  Minimize JK2MV window to system tray.
+
+Keybindings
+===========
+
+Alt+Enter
+  Switch fullscreen mode.
+
+Meta (windows key), Menu
+  Call minimize command
