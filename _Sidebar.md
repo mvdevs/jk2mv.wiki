@@ -11,6 +11,7 @@
 **Modding**
 * [[Dynamic Glow Shaders]]
 * [[MV Shaders]]
+* [[PK3 Loading Rules]]
 
 **Development**
 * [[API Overview]]
