@@ -43,9 +43,9 @@ You can view the currently referenced files of your server with the sv_reference
 
 ## Auto-Referencing
 A file is automatically referenced in the following cases (except when it is blocked by the black- or whitelist):  
-1. A .bsp file is loaded from it (and thus it is expected to be a map)
-2. cgame.qvm or ui.qvm is loaded from it (expected to be a clientside)
-3. pk3 is located in fs_game != base (standard jk2 behavior)
+1. A .bsp file is loaded from it (and thus it is expected to be a map)  
+2. cgame.qvm or ui.qvm is loaded from it (expected to be a clientside)  
+3. pk3 is located in fs_game != base (standard jk2 behavior)  
 All others need to be referenced manually by the use of ref_forcelist.txt.
 
 # Cvars
