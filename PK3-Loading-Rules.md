@@ -8,7 +8,9 @@ There are two ways to specify the compatibility:
 **Supported by:** All JK2MV versions  
   
 Name your file like that: `o102_mymod.pk3` or `o104_clientside.pk3`. The 'o' in `o102_` means "only".  
-Supported are `o102_`, `o103_` and `o104_`.
+Supported are `o102_`, `o103_` and `o104_`.  
+  
+There is also the `dl_` prefix which is part of JK2MV's download system. See [[Downloaded Files]] for detailed information.
 
 ## mv.info File
 **Supported by:** JK2MV 1.2 and newer  
