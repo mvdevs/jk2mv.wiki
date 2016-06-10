@@ -4,6 +4,7 @@
 **Client**
 * [[Commands and Keybindings]]
 * [[Cvars]]
+* [[Downloaded Files]]
 
 **Server**
 * [[Server hosting]]
