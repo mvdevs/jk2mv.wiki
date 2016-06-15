@@ -1,0 +1,48 @@
+=========
+Variant 1
+=========
+
+mv_slowrefresh
+  | Valid values: >= 0
+  | Default value: "3"
+  |
+
+  Number of requests on a serverlist refresh sent per second to
+  servers in the list. Some providers filter packets on a high number
+  of requests to a lot of different IP addresses in a short
+  time. (e.g. two major ISPs in Germany: "Kabel Deutschland", "Kabel
+  BW")
+
+mv_nameShadows
+  | Valid values: "0", "1", "2"
+  | Default value: "2"
+  |
+  | 0: no name shadows at all.
+  | 1: name shadows enabled on every version.
+  | 2: name shadows enabled in 1.02 mode.
+
+====================
+Variant 2 (semantic)
+====================
+
+Github does terrible job at formatting field lists :-(
+
+:Name: mv_slowrefresh
+:Valid values: >= 0
+:Default value: "3"
+:Description:
+   Number of requests on a serverlist refresh sent per
+   second to servers in the list. Some providers filter packets on a
+   high number of requests to a lot of different IP addresses in a
+   short time. (e.g. two major ISPs in Germany: "Kabel Deutschland",
+   "Kabel BW")
+
+..
+
+:Name: mv_nameShadows
+:Valid values: "0", "1", "2"
+:Default value: "2"
+:Description:
+  | 0: no name shadows at all.
+  | 1: name shadows enabled on every version.
+  | 2: name shadows enabled in 1.02 mode.
