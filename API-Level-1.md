@@ -25,7 +25,6 @@ Syscall Number: 704 (asm: -705)
 Modules: game, cgame, ui  
 
 Get the currently running gameversion from the engine. This is only useful if your mod is based on the mvsdk.
-Returns qfalse on success and qtrue on failure.
 
 **MVAPI_SEND_CONNECTIONLESSPACKET**  
 `qboolean trap_MVAPI_SendConnectionlessPacket(const mvaddr_t *addr, const char *message);`  
