@@ -10,7 +10,7 @@ JK2MV 1.2 and newer provide few additional shader keywords. In order to not brea
   <dt>uiElement</dt>
   <dd>noMipMaps keyword alias. Disables lighting, picmip and generating mip maps. Use for low resolution UI/2D textures.</dd>
   <dt>uiElementHD</dt>
-  <dd>Same as uiElement other than that it generates mip maps and forces texture mode to GL_LINEAR. You can override the latter with textureMode keyword. Use for high resolution UI/2D textures so they scale down nicely on smaller screens.</dd>
+  <dd>Same as uiElement other than that it generates mip maps. Use for high resolution UI/2D textures so they scale down nicely on smaller screens.</dd>
 </dl>
 
 ## Stage Keywords
