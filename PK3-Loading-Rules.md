@@ -31,7 +31,7 @@ compatible 1.04
 or even
 `compatible all` (only useful for mods based on the [mvsdk](https://github.com/mvdevs/mvsdk))
 
-You can even target 1.03 and 1.04 exclude 1.02 by using:
+You can even target 1.03 plus 1.04 and exclude 1.02 by using:
 ```
 compatible 1.03
 compatible 1.04
