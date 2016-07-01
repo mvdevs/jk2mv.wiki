@@ -16,13 +16,25 @@ There is also the `dl_` prefix which is part of JK2MV's download system. See [[D
 **Supported by:** JK2MV 1.2 and newer  
   
 Create a file called `mv.info` in the root directory of your pk3 file.  
-The file should just contain a single line like:  
-`compatible 1.02`  
-or  
-`compatible 1.03`  
-or  
-`compatible 1.04`  
-or even  
+The content of the file should look like that:
+```
+compatible 1.02
+```
+or
+```
+compatible 1.03
+```
+or
+```
+compatible 1.04
+```
+or even
 `compatible all` (only useful for mods based on the [mvsdk](https://github.com/mvdevs/mvsdk))
+
+You can even target 1.03 and 1.04 exclude 1.02 by using:
+```
+compatible 1.03
+compatible 1.04
+```
 
 **The compatibility specified in mv.info overwrites file prefixes!**
