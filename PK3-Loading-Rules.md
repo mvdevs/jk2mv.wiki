@@ -1,7 +1,7 @@
 While JK2MV mostly loads and processes pk3 files just like standard JK2 versions, there are some exceptions to not trigger crashes.
 You can just ignore this page in case your mod is no code-mod as everything else behaves exactly like it did in standard JK2.
 
-**VM's (cgame.qvm, jk2mpgame.qvm and ui.qvm) in pk3's are ignored and not loaded if you don't specify on which version they work.**
+**VM's (cgame.qvm, jk2mpgame.qvm and ui.qvm) in pk3's in base are ignored and not loaded if you don't specify which version they work with.**
 
 There are two ways to specify the compatibility:
 ## File Prefixes
