@@ -6,7 +6,7 @@ JK2MV ingame "Setup" menu comes with an empty "Mod Options" submenu. It is conve
 
 # JK2MV Menu Fields
 
-Some fields in JK2MV ingame menus require special UI module support. If it's not available they will be greyed out. You can announce that your module supports these fields by setting `ui_menulevel` cvar. How to implement and enable these fields is documented by a series of patches in this repository: @TODO
+Some fields in JK2MV ingame menus require special UI module support. If it's not available they will be greyed out. You can announce that your module supports these fields by setting `ui_menulevel` cvar. Following patch shows how to implement and enable fields in menu level 1: [aufau/SaberMod@c1f6d32](https://github.com/aufau/SaberMod/commit/c1f6d32ac0ff10fae09ee92fce3e39bc83b4e5f2)
 
 # Compatibility with Other JK2 Clients
 
