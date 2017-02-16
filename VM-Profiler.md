@@ -18,7 +18,7 @@ Incl Instructions     Calls Function Name
        2830033625  21564102 total
 ```
 
-- **Instructions** is a raw instruction count executed by the corresponding function and it's children.
+- **Instructions** is a raw instruction count executed by the corresponding function and its children.
 - **Incl** column contains percentage of total instructions.
 - **Calls** is how many times the function was called
 
@@ -43,7 +43,7 @@ Usage: vmprofile exclusive        start collecting exclusive counts
 ```
 
 - In **exclusive mode** only instructions executed inside the function body are being counted and whole *Excl* column sums up to 100%.
-- In **inclusive mode** also instructions executed in function's children are added to it's counter.
+- In **inclusive mode** also instructions executed in function's children are added to its counter.
 - **print** shows counters collected so far and doesn't reset them. Functions that weren't called are not printed at all.
 
 # Example
