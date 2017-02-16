@@ -14,6 +14,12 @@ saveLastDemo [name]
   Save permanently last recorded auto demo. If there is *name* argument
   it will be used as file name.
 
+stopvideo
+  Stop capturing demo.
+
+video [name]
+  Start capturing current demo to ``videos/<name>.avi``.
+
 Keybindings
 ===========
 
