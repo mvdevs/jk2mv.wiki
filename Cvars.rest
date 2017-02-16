@@ -1,5 +1,7 @@
 .. Keep this wiki page in sync with *Client-Side* part of CVARS.rst
 
+.. Keep this file in sync with wiki entries
+
 ======================
 New and Modified Cvars
 ======================
@@ -8,7 +10,7 @@ New and Modified Cvars
 :Values: "0", "1"
 :Default: "0"
 :Description:
-   Enable / Disable old "busy" game loop using 100% CPU time
+   Enable / Disable old "busy" game loop using 100% CPU time.
 
 -----------
 Client-Side
@@ -40,6 +42,32 @@ Client-Side
 
 ..
 
+:Name: cl_aviFrameRate
+:Values: Integer from 1 to 1000
+:Default: "30"
+:Description:
+   Frame rate for recording with ``video`` command.
+
+..
+
+:Name: cl_aviMotionJpeg
+:Values: "0", "1"
+:Default: "1"
+:Description:
+   Record AVI using Motion JPEG video compression format. Much smaller
+   file size for little quality loss.
+
+..
+
+:Name: cl_aviMotionJpegQuality
+:Values: Integer from 0 to 100
+:Default: "90"
+:Description:
+   JPEG quality used by AVI Motion JPEG compression. Lower values result
+   in worse quality and smaller file size.
+
+..
+
 :Name: cl_drawRecording
 :Values: "0", "1", "2"
 :Default: "1"
@@ -54,15 +82,15 @@ Client-Side
 :Values: Decimal > 0
 :Default: "0.5"
 :Description:
-   Fraction of a screen which should be occupied by in-game console
-   
+   Fraction of a screen which should be occupied by in-game console.
+
 ..
 
 :Name: con_scale
 :Values: Decimal > 0
 :Default: "1"
 :Description:
-   Scale console font relative to it's original size
+   Scale console font relative to it's original size.
 
 ..
 
@@ -70,7 +98,7 @@ Client-Side
 :Values: "0", "1"
 :Default: "1"
 :Description:
-   Draw local timestamps in console and condump output
+   Draw local timestamps in console and condump output.
 
 ..
 
@@ -104,6 +132,16 @@ Client-Side
 
 ..
 
+:Name: mv_menuOverride
+:Values: "0", "1"
+:Default: "0"
+:Description:
+   Allow loading custom UI modules in the main menu. Beware! This
+   gives full control over downloaded content to the mod, there will
+   be no download popup. Use only for testing.
+
+..
+
 :Name: mv_slowrefresh
 :Values: Integer >= 0
 :Default: "3"
@@ -112,7 +150,7 @@ Client-Side
    servers in the list. Some providers filter packets on a high number
    of requests to a lot of different IP addresses in a short
    time. (e.g. two major ISPs in Germany: "Kabel Deutschland", "Kabel
-   BW")
+   BW").
 
 ..
 
@@ -121,7 +159,7 @@ Client-Side
 :Default: "1"
 :Description:
    Font used in console, timer, message input field and other places:
-   
+
    | 0: Original charsgrid_med
    | 1: Code New Roman
    | 2: M+ 1M
@@ -150,7 +188,7 @@ Client-Side
 :Description:
    Anisotropic filtering level. Higher values increase image quality
    with little performance loss.
-  
+
 ..
 
 :Name: r_fontSharpness
@@ -158,10 +196,10 @@ Client-Side
 :Default: "1"
 :Description:
    Relative font sharpness (doesn't affect console font).
-   
+
    | 0: Always use original low-res fonts
    | 1: Best quality (in fau's opinion)
-  
+
 ..
 
 :Name: r_gammamethod
@@ -174,7 +212,7 @@ Client-Side
 
    | 0: Pre-processing. Causes washed out colors. Use as last resort.
    | 1: Hardware gamma. Works only in fullscreen.
-   | 2: Post processing. Works in both fullscreen and windowed.
+   | 2: Post-processing. Works in both fullscreen and windowed.
 
 ..
 
@@ -203,19 +241,19 @@ Server-Side
 :Valid: "auto", "1.04", "1.03", "1.02"
 :Default: "1.04"
 :Description:
-   Decides which gameversion the server will run on.  "auto" will host
+   Decides which gameversion the server will run on. "auto" will host
    a 1.04 server if assets5.pk3 is found, 1.03 if assets2.pk3
    is available and if only assets0.pk3 and assets1.pk3 can be found
-   it will host a 1.02 server.  <em>Make sure you have only mods
+   it will host a 1.02 server. *Make sure you have only mods
    compatible with the hosted gameversion in your base/mod directory.
-   The dedicated server expects you to know what you are doing.</em>
+   The dedicated server expects you to know what you are doing.*
 
 ..
 
 :Name: mv_httpdownloads
 :Valid: "0", "1"
 :Default: "0"
-:Description:   
+:Description:
    Switches http downloads on and off.
 
 ..
@@ -225,13 +263,13 @@ Server-Side
 :Default: "0"
 :Description:
    If a number is provided it decides on which TCP port the builtin
-   HTTP-Server will listen on.  If set to zero it will automatically
+   HTTP-Server will listen on. If set to zero it will automatically
    choose a port between 18200 and 18215, trying every single one till
    it finds an unused port. Make sure that this port is opened in your
-   Firewall / NAT.  Since JK2MV 1.1 external HTTP Servers are
+   Firewall / NAT. Since JK2MV 1.1 external HTTP Servers are
    supported. The URL should point to the GameData directory of your
    file server. Note that clients also need at least JK2MV 1.1 in case
-   you are using a URL.  Older JK2MV versions will not detect the
+   you are using a URL. Older JK2MV versions will not detect the
    availability of HTTP Downloads in this case.
 
 ..
@@ -244,7 +282,7 @@ Server-Side
    cause a crash if used correctly.
 
 ..
-   
+
 :Name: mv_fixforcecrash
 :Valid: "0", "1"
 :Default: "1"
@@ -259,7 +297,7 @@ Server-Side
 :Default: "1"
 :Description:
    Blocks the use of "galak_mech" as a playermodel on the serverside
-   so legacy clients will not crash.  Only useful in 1.02 mode.
+   so legacy clients will not crash. Only useful in 1.02 mode.
 
 ..
 
@@ -310,13 +348,10 @@ Server-Side
 Undocumented Cvars
 ==================
 
-* cl_autoDemo
-* cl_autoDemoFormat
-* cl_drawRecording
 * com_maxfpsMinimized
 * com_maxfpsUnfocused
 * in_nograb
-* mv_apiEnabled
+* mv_apiEnabled (ROM)
 * mv_coloredTextShadows
 * net_dropsim (dev cvar)
 * net_enabled
@@ -335,5 +370,5 @@ Undocumented Cvars
 Other Changes
 =============
 
+* cl_avidemo replaced by cl_aviFrameRate
 * cl_conspeed renamed to con_speed
-  
