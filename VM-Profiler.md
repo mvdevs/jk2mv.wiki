@@ -107,8 +107,11 @@ That was it. You can see BG_ParseAnimationFile using a large chunk of CPU time o
 
 ### No symbols
 
-Make sure your fs_game is set correctly and you're indeed running your mod. Make sure .qvm and .map files are in the mod/vm/ directory.
+Make sure that:
+- fs_game is set correctly and it's indeed running your mod.
+- .qvm and .map files are in the mod/vm/ directory.
+- QVM you're trying to profile is being interpreted, that is you added vm_* 1 option when starting JK2MV.
 
 ### Printed table is empty
 
-This probably means you are not using JK2MV compiled with DEBUG_VM definition.
+This probably means you are not using JK2MV compiled with DEBUG_VM definition. See [Compiling JK2MV](#compiling-jk2mv) section.
