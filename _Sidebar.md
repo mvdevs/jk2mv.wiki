@@ -13,9 +13,10 @@
 
 **Modding**
 * [[Dynamic Glow Shaders]]
+* [[Ingame Menus]]
 * [[MV Shaders]]
 * [[PK3 Loading Rules]]
-* [[Ingame Menus]]
+* [[VM Profiler]]
 
 **Development**
 * [[API Overview]]
