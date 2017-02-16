@@ -2,10 +2,11 @@
 * [[Home]]
 
 **Client**
+* [[Auto Demo Recording]]
+* [[AVI Demo Capturing]]
 * [[Commands and Keybindings]]
 * [[Cvars]]
 * [[Downloaded Files]]
-* [[Auto Demo Recording]]
 
 **Server**
 * [[Server hosting]]
