@@ -48,7 +48,7 @@ Usage: vmprofile exclusive        start collecting exclusive counts
 
 # Example
 
-I launched the game with and typed ``vmprofile exclusive`` in the console. After two map restarts and few minutes of duelling, I checked collected counts by typing ``vmprofile print jk2mpgame``:
+I launched the game with ``+set vm_game 1`` parameter and typed ``vmprofile exclusive`` in the console. After two map restarts and few minutes of duelling, I checked collected counts by typing ``vmprofile print jk2mpgame``:
 
 ```
 Excl Instructions     Calls Function Name
