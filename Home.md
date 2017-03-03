@@ -15,6 +15,7 @@ Main Features:
 * Press Alt+Tab to quickly switch fullscreen mode
 * Improved gamma correction
 * High resolution fonts
+* AVI demo recording
 * MVAPI allowing mods to implement features impossible with original JK2 engine
 * Tons of other fixes and improvements in the engine, see the changelog for detailed information
 * Opensource​ (GPLv2)
