@@ -6,11 +6,15 @@ Main Features:
 * Fast ingame HTTP-Downloads with a dialogue asking you for permission before downloading files to your computer
 * Multiplatform: Windows, Linux, MacOSX
 * Multiarchitecture: 32 and 64 bit support on all platforms
+* Fixes for major bugs found in basejk and many mods
 * Dynamic glow: Better looking lightsabers with the dynamic glow feature from JKA
 * EAX/OpenAL sound fixed
 * Support for modern screen resolutions
 * Fixes for all known security bugs
-* Minimizer: Press the Windows key in fullscreen mode to minimize (Windows only)
+* Minimizer: Press the Windows key in fullscreen mode to minimize.
+* Press Alt+Tab to quickly switch fullscreen mode
 * Improved gamma correction
+* High resolution fonts
+* MVAPI allowing mods to implement features impossible with original JK2 engine
 * Tons of other fixes and improvements in the engine, see the changelog for detailed information
 * Opensource​ (GPLv2)
