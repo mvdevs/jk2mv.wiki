@@ -10,3 +10,7 @@ JK2MV comes with a new, improved demo capturing method. Demo is rendered in desi
 
 * ``video`` – Start recording demo.
 * ``stopvideo`` – Stop recording.
+
+## Caveats
+
+* ``s_useOpenAL`` must be 0 for sound recording to work.
