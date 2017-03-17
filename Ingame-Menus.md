@@ -10,9 +10,11 @@ Some fields in JK2MV ingame menus require special UI module support. If it's not
 
 # Compatibility with Other JK2 Clients
 
-With these modifications original JK2 client shows default ingame menus without your custom mod options. If you'd like to provide a fallback for non-JK2MV clients you must take following steps:
+With these modifications original JK2 client shows default ingame menus without your custom mod options. If you'd like to provide a fallback for non-JK2MV clients you can take following steps:
 
 1. Create a modified `ingame_setup.menu` based on the original JK2 menu file and name it `ui/jk2mp/ingame_setup_fallback.menu`.
 2. Copy `ui/jk2mpingame.txt` from original JK2 assets and call it `ui/jk2mpingame_fallback.txt`. Replace following line:
 `loadMenu { "ui/jk2mp/ingame_setup.menu" }` with `loadMenu { "ui/jk2mp/ingame_setup_fallback.menu" }`.
 3. In your custom UI module, in `ui_main.c` file find lines loading `ui/jk2mpingame.txt` script. Add JK2MV version check and if client is not JK2MV 1.2 or higher load `ui/jk2mpingame_fallback.txt` instead.
+
+Here you can see another approach to solve the same problem: https://github.com/aufau/SaberMod/commit/41ce9195b4c9e0a301a57faed1b218dad2562cc0
