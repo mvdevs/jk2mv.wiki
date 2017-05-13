@@ -122,7 +122,7 @@ Client-Side
 
 ..
 
-:Name: mv_nameShadows
+:Name: mv_coloredTextShadows
 :Values: "0", "1", 2
 :Default: "2"
 :Description:
@@ -352,7 +352,6 @@ Undocumented Cvars
 * com_maxfpsUnfocused
 * in_nograb
 * mv_apiEnabled (ROM)
-* mv_coloredTextShadows
 * net_dropsim (dev cvar)
 * net_enabled
 * r_allowsoftwaregl
