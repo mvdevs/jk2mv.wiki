@@ -2,7 +2,7 @@ _This page explains what pk3 referencing means, how you can mess with it and why
 
 A referenced pk3 file is a file that the server offers to a player to download before connecting.
 Say you load a map called `jedicouncilgc` (triggers my nostalgic feels) and it is in a file called `jedicouncilgc.pk3`, the file will automatically be referenced because players need it to play on the server.
-In JK2MV this means a player, who is connecting to the server, sees a popup window which asks him for permission to download the file. The player can still refuse to do so (but shouldn't :grin:).
+For JK2MV this means a player, who is connecting to the server, sees a popup window which asks him for permission to download the file. The player can still refuse to do so (but shouldn't :grin:).
 All files currently unused are not referenced and thus will not be offered for download.
 
 You can view the currently referenced files of your server by viewing the value of the `sv_referencedPakNames` cvar.
