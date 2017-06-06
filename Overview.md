@@ -1,4 +1,4 @@
-_The goal of this section is to explain what's new and different when using JK2MV and is not intended to be a full documentation of how to host a server._
+_The goal of this section is to explain what's new and different when using JK2MV and is not intended to be a full documentation of how to host a server. If you are a beginner, have a look at [this Tutorial](https://jk2.info/viewtopic.php?f=44&t=484) written by Miso._
 
 Hosting a server is - at least nearly - the same it was with original JK2 versions.
 To host a server with JK2MV you can either use the client or the dedicated server executable.
