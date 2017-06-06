@@ -1,5 +1,7 @@
 JK2MV extends JK2's download system by HTTP-Downloads. These are way **faster** than the regular and now considered legacy (but still fully supported) UDP-Downloads (sv_allowdownload). However, it works using the HTTP protocol so you need an HTTP server to actually provide this functionality. But JK2MV makes this very easy for you. It has an (minimalistic) HTTP-Server integrated. It works exactly the same way sv_allowdownload did, except that it is way faster. Of course, for it to work, clients on your server also need JK2MV. Everyone else can still load the files over UDP (If you enable it), but painfully slow.
 
+**Make sure none of your pk3 files have spaces in their name. These usually cause issues with the download system.**
+
 _As of 2017, most players seem to use JK2MV so it makes even more sense to enable HTTP-Downloads if you use custom maps / mods on your server._
 
 Please also have a look at [[PK3 Referencing]], even though in most cases it will just work.
