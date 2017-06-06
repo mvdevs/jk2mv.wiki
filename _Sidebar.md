@@ -18,8 +18,8 @@
 * [[Ingame Menus]]
 * [[MV Shaders]]
 * [[PK3 Loading Rules]]
-* [[VM Profiler]]
 
 **Development**
+* [[VM Profiler]]
 * [[API Overview]]
   * [[API Level 1]]
