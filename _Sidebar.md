@@ -9,7 +9,7 @@
 * [[Downloaded Files]]
 
 **Server**
-* [[Server hosting]]
+* [[Overview]]
 
 **Modding**
 * [[Dynamic Glow Shaders]]
