@@ -11,6 +11,7 @@
 **Server**
 * [[Overview]]
 * [[HTTP Downloads]]
+* [[PK3 Referencing]]
 
 **Modding**
 * [[Dynamic Glow Shaders]]
