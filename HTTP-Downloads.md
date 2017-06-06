@@ -2,6 +2,8 @@ JK2MV extends JK2's download system by HTTP-Downloads. These are way **faster** 
 
 _As of 2017, most players seem to use JK2MV so it makes even more sense to enable HTTP-Downloads if you use custom maps / mods on your server._
 
+Please also have a look at [[PK3 Referencing]], even though in most cases it will just work.
+
 # Cvars
 <dl>
   <dt>mv_httpdownloads</dt>
