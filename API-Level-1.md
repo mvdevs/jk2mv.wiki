@@ -85,7 +85,7 @@ Send a connectionless packet to address `addr`.
 qboolean trap_MVAPI_LocateGameData(mvsharedEntity_t *mvEnts, int numGEntities, int sizeofmvsharedEntity_t);
 ```
 
-Locate an array of mvsharedEntity_t structs, containing extended game entity data for the engine.
+Locate an array of `mvsharedEntity_t` structs, containing extended game entity data for the engine.
 
 Example:
 ```C
@@ -98,7 +98,7 @@ void MVAPI_AfterInit(int levelTime, int randomSeed, int restart) {
 
 Number of shared mv entities is always the same as a number of regular shared entities, located by `trap_LocateGameData` SysCall. Therefore you don't need to call `trap_MVAPI_LocateGameData` again to update the number of shared mv entites and `mv_entities` array has to have the same length as `g_entities` array.
 
-TODO describe mvsharedEntity_t struct
+See [mvsharedEntity_t](##mvsharedEntity_t) to learn how `mv_entities` array can be used.
 
 # VMCalls
 VMCalls available with this API-Level.
@@ -109,3 +109,14 @@ VMCalls available with this API-Level.
 
 ## MVAPI_RECV_CONNECTIONLESSPACKET
 See [MVAPI_GET_CONNECTIONLESSPACKET](#mvapi_get_connectionlesspacket)
+
+# Data Structures
+## mvsharedEntity_t
+
+Each mv shared game entity corresponds to one regular game entity (see [MVAPI_LOCATE_GAME_DATA](#MVAPI_LOCATE_GAME_DATA)). The corresponding game entity will be called "the entity" from now on.
+
+| Field | Descrition |
+| ----- | ---------- |
+| `uint8_t snapshotIgnore[32]` | If array item `n` is other than 0, the entity will not be broadcasted to client `n`. For example `mv_entities[0].snapshotIgnore[1] = 1;` causes player 0 to become invisible for player 1. A much more useful and complex example of "duel invisibility" or "duel clear screen" can be seen in [SaberMod source code](https://github.com/aufau/SaberMod)|
+| `uint8_t snapshotEnforce[32]` | If array item `n` is other than 0 and the entity is linked, it will be unconditionally broadcasted to player `n`. |
+
