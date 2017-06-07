@@ -1,15 +1,24 @@
 | Header | JK2MV Version | Supported since |
 | ------ | ------------- | --------------- |
-| [Level 1](https://github.com/mvdevs/jk2mv/blob/d1cb7a6c2a233f8f5f3b10578d9e8f2e1706cad3/src/api/mvapi.h) | 1.1 | 7 Nov 2015 |
+| [Level 1](../../blob/d1cb7a6c2a233f8f5f3b10578d9e8f2e1706cad3/src/api/mvapi.h) | 1.1 | 7 Nov 2015 |
 
 # SysCalls
 Available SysCalls in this API-Level
 
-## MVAPI_ControlFixes
+| Declaration                    | Number | ASM    | game                     | cgame                    | ui                      |
+| ------------------------------ | ------:| ------:|:------------------------:|:------------------------:|:-----------------------:|
+| [MVAPI_GET_VERSION](#MVAPI_GET_VERSION)                           | 704    | -705   | :ballot_box_with_check:  | :ballot_box_with_check:  | :ballot_box_with_check: |
+| [MVAPI_CONTROL_FIXES](#MVAPI_CONTROL_FIXES)                       | 703    | -704   | :ballot_box_with_check:  | :ballot_box_with_check:  |                         |
+| [MVAPI_GET_CONNECTIONLESSPACKET](#MVAPI_GET_CONNECTIONLESSPACKET) | 701    | -702   | :ballot_box_with_check:  |                          |                        |                         |
 
-| Declaration          | Number | ASM    | game                     | cgame                    | ui                       |
-| -------------------- | ------:| ------:| ------------------------ | ------------------------ | ------------------------ |
-| MVAPI_CONTROL_FIXES  | 703    | -704   | :ballot_box_with_check:  | :ballot_box_with_check:  |                          |
+## MVAPI_GET_VERSION
+```C
+mvversion_t trap_MVAPI_GetVersion(void);
+```
+
+Get the currently running gameversion from the engine. This is only useful if your mod is based on the mvsdk.
+
+## MVAPI_CONTROL_FIXES
 ```C
 qboolean trap_MVAPI_ControlFixes(mvfix_t fixes);
 ```
@@ -25,38 +34,10 @@ if ( trap_MVAPI_ControlFixes(MVFIX_GALAKING | MVFIX_BROKENMODEL) ) {
 ```
 This example code switches off the fixes for galaking and broken models.  
 
-**MVAPI_GET_VERSION**  
-`mvversion_t trap_MVAPI_GetVersion(void);`  
-Syscall Number: 704 (asm: -705)  
-Modules: game, cgame, ui  
-
-Get the currently running gameversion from the engine. This is only useful if your mod is based on the mvsdk.
-
-**MVAPI_SEND_CONNECTIONLESSPACKET**  
-`qboolean trap_MVAPI_SendConnectionlessPacket(const mvaddr_t *addr, const char *message);`  
-Syscall Number: 700 (asm: -701)  
-Module: game  
-
-Sends an UDP _message_ to the given _addr_.
-Returns qfalse on success and qtrue on failure.  
-
-Example:
+## MVAPI_GET_CONNECTIONLESSPACKET
 ```C
-mvaddr_t addr;
-addr.type = MV_IPV4;
-addr.ip.v4[0] = 127; addr.ip.v4[1] = 0;
-addr.ip.v4[2] = 0; addr.ip.v4[3] = 1;
-addr.port = 12345;
-
-if (trap_MVAPI_SendConnectionlessPacket(&addr, "hello world")) {
-	G_Printf("Error sending connectionless packet.\n");
-}
+qboolean trap_MVAPI_GetConnectionlessPacket(mvaddr_t *addr, char *buf, unsigned int bufsize);
 ```
-
-**MVAPI_GET_CONNECTIONLESSPACKET**  
-`qboolean trap_MVAPI_GetConnectionlessPacket(mvaddr_t *addr, char *buf, unsigned int bufsize);`  
-Syscall Number: 701 (asm: -702)  
-Module: game  
 
 Get the content of a connectionless packet. Only valid during a `MVAPI_RECV_CONNECTIONLESSPACKET` VMCall. Returns qfalse on success and qtrue on failure.
 
