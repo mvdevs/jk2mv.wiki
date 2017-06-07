@@ -85,7 +85,20 @@ Send a connectionless packet to address `addr`.
 qboolean trap_MVAPI_LocateGameData(mvsharedEntity_t *mvEnts, int numGEntities, int sizeofmvsharedEntity_t);
 ```
 
-TODO
+Locate an array of mvsharedEntity_t structs, containing extended game entity data for the engine.
+
+Example:
+```C
+mvsharedEntity_t mv_entities[MAX_GENTITIES];
+
+void MVAPI_AfterInit(int levelTime, int randomSeed, int restart) {
+	trap_MVAPI_LocateGameData(mv_entities, level.num_entities, sizeof(mvsharedEntity_t));
+}
+```
+
+Number of shared mv entities is always the same as a number of regular shared entities, located by `trap_LocateGameData` SysCall. Therefore you don't need to call `trap_MVAPI_LocateGameData` again to update the number of shared mv entites and `mv_entities` array has to have the same length as `g_entities` array.
+
+TODO describe mvsharedEntity_t struct
 
 # VMCalls
 VMCalls available with this API-Level.
