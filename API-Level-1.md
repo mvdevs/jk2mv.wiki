@@ -1,14 +1,20 @@
-# Overview
-[Header File](https://github.com/mvdevs/jk2mv/blob/d1cb7a6c2a233f8f5f3b10578d9e8f2e1706cad3/src/api/mvapi.h)  
-Minimum required JK2MV version: 1.1
+| Header | JK2MV Version | Supported since |
+| ------ | ------------- | --------------- |
+| [Level 1](https://github.com/mvdevs/jk2mv/blob/d1cb7a6c2a233f8f5f3b10578d9e8f2e1706cad3/src/api/mvapi.h) | 1.1 | 7 Nov 2015 |
 
-# Functions
-**MVAPI_CONTROL_FIXES**  
-`qboolean trap_MVAPI_ControlFixes(mvfix_t fixes);`  
-Syscall Number: 703 (asm: -704)  
-Modules: game, cgame  
+# SysCalls
+Available SysCalls in this API-Level
 
-Turns exploit fixes in the engine on and off. This can be used to implement better fixes then what is possible from on the engines scope. _fixes_ is a bitvalue field which is expected to be a list of OR conjugated mvfix_t entrys. Every call to this function overwrites previous calls.
+## MVAPI_ControlFixes
+
+| Declaration          | Number | ASM    | game                     | cgame                    | ui                       |
+| -------------------- | ------:| ------:| ------------------------ | ------------------------ | ------------------------ |
+| MVAPI_CONTROL_FIXES  | 703    | -704   | :ballot_box_with_check:  | :ballot_box_with_check:  |                          |
+```C
+qboolean trap_MVAPI_ControlFixes(mvfix_t fixes);
+```
+
+Turns exploit- and bug-fixes in the engine on and off. This can be used to implement better fixes then what is possible from on the engines scope. `fixes` is a bitvalue which is expected to be a list of OR conjugated `mvfix_t` entrys. Every call to this function overwrites previous calls.
 Returns qfalse on success and qtrue on failure.
 
 Example:
@@ -17,7 +23,7 @@ if ( trap_MVAPI_ControlFixes(MVFIX_GALAKING | MVFIX_BROKENMODEL) ) {
 	G_Printf("Could not control JK2MV fixes.\n");
 }
 ```
-This example code switches the engine fixes for galaking and broken models off.  
+This example code switches off the fixes for galaking and broken models.  
 
 **MVAPI_GET_VERSION**  
 `mvversion_t trap_MVAPI_GetVersion(void);`  
