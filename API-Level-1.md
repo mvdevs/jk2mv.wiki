@@ -7,9 +7,9 @@ Available SysCalls in this API-Level
 
 | Declaration                    | Number | ASM    | game                     | cgame                    | ui                      |
 | ------------------------------ | ------:| ------:|:------------------------:|:------------------------:|:-----------------------:|
-| [MVAPI_GET_VERSION](#MVAPI_GET_VERSION)                           | 704    | -705   | :ballot_box_with_check:  | :ballot_box_with_check:  | :ballot_box_with_check: |
-| [MVAPI_CONTROL_FIXES](#MVAPI_CONTROL_FIXES)                       | 703    | -704   | :ballot_box_with_check:  | :ballot_box_with_check:  |                         |
-| [MVAPI_GET_CONNECTIONLESSPACKET](#MVAPI_GET_CONNECTIONLESSPACKET) | 701    | -702   | :ballot_box_with_check:  |                          |                        |                         |
+| [MVAPI_GET_VERSION](#mvapi_get_version)                           | 704    | -705   | :ballot_box_with_check:  | :ballot_box_with_check:  | :ballot_box_with_check: |
+| [MVAPI_CONTROL_FIXES](#mvapi_control_fixes)                       | 703    | -704   | :ballot_box_with_check:  | :ballot_box_with_check:  |                         |
+| [MVAPI_GET_CONNECTIONLESSPACKET](#mvapi_get_connectionlesspacket) | 701    | -702   | :ballot_box_with_check:  |                          |                        |                         |
 
 ## MVAPI_GET_VERSION
 ```C
