@@ -3,7 +3,7 @@
 | [Level 1](../blob/d1cb7a6c2a233f8f5f3b10578d9e8f2e1706cad3/src/api/mvapi.h) | 1.1 | 7 Nov 2015 |
 
 # SysCalls
-Available SysCalls in this API-Level
+SysCalls available with this API-Level.
 
 | Declaration                    | Number | ASM    | game                     | cgame                    | ui                      |
 | ------------------------------ | ------:| ------:|:------------------------:|:------------------------:|:-----------------------:|
@@ -86,3 +86,13 @@ qboolean trap_MVAPI_LocateGameData(mvsharedEntity_t *mvEnts, int numGEntities, i
 ```
 
 TODO
+
+# VMCalls
+VMCalls available with this API-Level.
+
+| Declaration                     | Number | game                     | cgame                    | ui                      |
+| ------------------------------- | ------:|:------------------------:|:------------------------:|:-----------------------:|
+| [MVAPI_RECV_CONNECTIONLESSPACKET](#mvapi_recv_connectionlesspacket) | 101    | :ballot_box_with_check:  |                          |                        |                         |
+
+## MVAPI_RECV_CONNECTIONLESSPACKET
+See [MVAPI_GET_CONNECTIONLESSPACKET](#mvapi_get_connectionlesspacket)
