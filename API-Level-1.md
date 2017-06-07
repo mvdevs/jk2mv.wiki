@@ -7,9 +7,11 @@ Available SysCalls in this API-Level
 
 | Declaration                    | Number | ASM    | game                     | cgame                    | ui                      |
 | ------------------------------ | ------:| ------:|:------------------------:|:------------------------:|:-----------------------:|
-| [MVAPI_GET_VERSION](#mvapi_get_version)                           | 704    | -705   | :ballot_box_with_check:  | :ballot_box_with_check:  | :ballot_box_with_check: |
-| [MVAPI_CONTROL_FIXES](#mvapi_control_fixes)                       | 703    | -704   | :ballot_box_with_check:  | :ballot_box_with_check:  |                         |
-| [MVAPI_GET_CONNECTIONLESSPACKET](#mvapi_get_connectionlesspacket) | 701    | -702   | :ballot_box_with_check:  |                          |                        |                         |
+| [MVAPI_GET_VERSION](#mvapi_get_version)                             | 704    | -705   | :ballot_box_with_check:  | :ballot_box_with_check:  | :ballot_box_with_check: |
+| [MVAPI_CONTROL_FIXES](#mvapi_control_fixes)                         | 703    | -704   | :ballot_box_with_check:  | :ballot_box_with_check:  |                         |
+| [MVAPI_GET_CONNECTIONLESSPACKET](#mvapi_get_connectionlesspacket)   | 701    | -702   | :ballot_box_with_check:  |                          |                        |                         |
+| [MVAPI_SEND_CONNECTIONLESSPACKET](#mvapi_send_connectionlesspacket) | 700    | -701   | :ballot_box_with_check:  |                          |                        |                         |
+| [MVAPI_LOCATE_GAME_DATA](#mvapi_locate_game_data)                   | 702    | -703   | :ballot_box_with_check:  |                          |                        |                         |
 
 ## MVAPI_GET_VERSION
 ```C
@@ -39,7 +41,7 @@ This example code switches off the fixes for galaking and broken models.
 qboolean trap_MVAPI_GetConnectionlessPacket(mvaddr_t *addr, char *buf, unsigned int bufsize);
 ```
 
-Get the content of a connectionless packet. Only valid during a `MVAPI_RECV_CONNECTIONLESSPACKET` VMCall. Returns qfalse on success and qtrue on failure.
+Get the content of a connectionless packet. Only valid during a `MVAPI_RECV_CONNECTIONLESSPACKET` VMCall. Returns `qfalse` on success and `qtrue` on failure.
 
 ```C
 int vmMain( int command, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11  ) {
@@ -70,3 +72,17 @@ void MVAPI_ReceiveConnectionlessPacket(void) {
 	}
 }
 ```
+
+## MVAPI_SEND_CONNECTIONLESSPACKET
+```C
+qboolean trap_MVAPI_SendConnectionlessPacket(const mvaddr_t *addr, const char *message);
+```
+
+Send a connectionless packet to address `addr`.
+
+## MVAPI_LOCATE_GAME_DATA
+```C
+qboolean trap_MVAPI_LocateGameData(mvsharedEntity_t *mvEnts, int numGEntities, int sizeofmvsharedEntity_t);
+```
+
+TODO
