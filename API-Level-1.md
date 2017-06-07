@@ -98,7 +98,7 @@ void MVAPI_AfterInit(int levelTime, int randomSeed, int restart) {
 
 Number of shared mv entities is always the same as a number of regular shared entities, located by `trap_LocateGameData` SysCall. Therefore you don't need to call `trap_MVAPI_LocateGameData` again to update the number of shared mv entites and `mv_entities` array has to have the same length as `g_entities` array.
 
-See [mvsharedEntity_t](##mvsharedEntity_t) to learn how `mv_entities` array can be used.
+See [mvsharedEntity_t](#mvsharedentity_t) to learn how `mv_entities` array can be used.
 
 # VMCalls
 VMCalls available with this API-Level.
@@ -113,7 +113,7 @@ See [MVAPI_GET_CONNECTIONLESSPACKET](#mvapi_get_connectionlesspacket)
 # Data Structures
 ## mvsharedEntity_t
 
-Each mv shared game entity corresponds to one regular game entity (see [MVAPI_LOCATE_GAME_DATA](#MVAPI_LOCATE_GAME_DATA)). The corresponding game entity will be called "the entity" from now on.
+Each mv shared game entity corresponds to one regular game entity (see [MVAPI_LOCATE_GAME_DATA](#mvapi_locate_game_data)). The corresponding game entity will be called "the entity" from now on.
 
 | Field | Descrition |
 | ----- | ---------- |
