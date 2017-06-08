@@ -9,7 +9,7 @@
 * [[Downloaded Files]]
 
 **Server**
-* [[Overview]]
+* [[Server Hosting]]
 * [[HTTP Downloads]]
 * [[PK3 Referencing]]
 
