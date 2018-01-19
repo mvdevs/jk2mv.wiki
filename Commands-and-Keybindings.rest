@@ -17,6 +17,15 @@ saveLastDemo [name]
 stopvideo
   Stop capturing demo.
 
+uptime
+  Print how long JK2MV has been running.
+
+which [path]
+  Print where from an asset of given path is loaded.
+
+whitelistip [IPv4]
+  Clients that are on the whitelist may connect to a JK2MV server that is under DOS/DDOS attack.
+
 video [name]
   Start capturing current demo to ``videos/<name>.avi``.
 
