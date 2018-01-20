@@ -26,7 +26,7 @@ See [[Cvars]] page for bug descriptions.
 # Data Structures
 ## mvsharedEntity_t
 
-Each mv shared game entity corresponds to one regular game entity (see [MVAPI_LOCATE_GAME_DATA](#mvapi_locate_game_data)). The corresponding game entity will be called "the entity" from now on.
+Each mv shared game entity corresponds to one regular game entity (see [[MVAPI_LOCATE_GAME_DATA|API-Level-1#mvapi_locate_game_data]]. The corresponding game entity will be called "the entity" from now on.
 
 | New field          | Description |
 | ------------------ | ----------- |
