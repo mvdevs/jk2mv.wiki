@@ -25,7 +25,7 @@ Get the currently running gameversion from the engine. This is only useful if yo
 qboolean trap_MVAPI_ControlFixes(mvfix_t fixes);
 ```
 
-Turns exploit- and bug-fixes in the engine on and off. This can be used to implement better fixes then what is possible from on the engines scope. `fixes` is a bitvalue which is expected to be a list of OR conjugated `mvfix_t` entrys. Every call to this function overwrites previous calls.
+Turns exploit- and bug-fixes in the engine on and off. This can be used to implement better fixes then what is possible from on the engines scope. `fixes` is a bitvalue which is expected to be a list of OR conjugated `mvfix_t` entries. Every call to this function overwrites previous calls.
 Returns qfalse on success and qtrue on failure.
 
 Example:
@@ -115,7 +115,7 @@ See [MVAPI_GET_CONNECTIONLESSPACKET](#mvapi_get_connectionlesspacket)
 
 Each mv shared game entity corresponds to one regular game entity (see [MVAPI_LOCATE_GAME_DATA](#mvapi_locate_game_data)). The corresponding game entity will be called "the entity" from now on.
 
-| Field | Descrition |
+| Field | Description |
 | ----- | ---------- |
 | `uint8_t snapshotIgnore[32]` | If array item `n` is other than 0, the entity will not be broadcasted to client `n`. For example `mv_entities[0].snapshotIgnore[1] = 1;` causes player 0 to become invisible for player 1. A much more useful and complex example of "duel invisibility" or "duel clear screen" can be seen in [SaberMod source code](https://github.com/aufau/SaberMod)|
 | `uint8_t snapshotEnforce[32]` | If array item `n` is other than 0 and the entity is linked, it will be unconditionally broadcasted to player `n`. |
