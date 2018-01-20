@@ -1,6 +1,6 @@
 | Header | JK2MV Version | Supported since |
 | ------ | ------------- | --------------- |
-| [Level 3](../blob/b50b231fd409fe2f9377f5a0fc4a9865611501fb/src/api/mvapi.h) | 1.4 | – |
+| [Level 3](../blob/1.4/src/api/mvapi.h) | 1.4 | 20 Jan 2018 |
 
 # SysCalls
 SysCalls available with this API-Level.
