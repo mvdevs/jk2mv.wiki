@@ -38,3 +38,11 @@ void trap_R_AddRefEntityToScene2(const refEntity_t *re);
 trap_MVAPI_SetVirtualScreen(float w, float h);
 ```
 Set virtual screen size (default 640x480) used by following SysCalls: R_FONT_STRLENPIXELS, R_FONT_STRHEIGHTPIXELS, R_FONT_DRAWSTRING, R_DRAWSTRETCHPIC, R_ROTATEPIC, R_ROTATEPIC2. Changing virtual screen size won't affect other modules and it's a very cheap operation performance-wise. It can be used to handily correct aspect ratio of HUD/UI elements. Exemplary implementation of the former can be seen here: https://github.com/aufau/SaberMod/commits/widescreen
+
+# MVAPI Fixes
+
+See [[Cvars]] page for bug descriptions.
+
+| Flag                    | game                    | cgame                   | ui                     |
+| ----------------------- | :---------------------: | :---------------------: | :--------------------: |
+| MVFIX_PLAYERGHOSTING    | :ballot_box_with_check: |                         |                        |
