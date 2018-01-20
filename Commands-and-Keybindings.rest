@@ -21,7 +21,7 @@ uptime
   Print how long JK2MV has been running.
 
 which [path]
-  Print where from an asset of given path is loaded.
+  Print location of the asset which is found at given path.
 
 whitelistip [IPv4]
   Clients that are on the whitelist may connect to a JK2MV server that is under DOS/DDOS attack.
