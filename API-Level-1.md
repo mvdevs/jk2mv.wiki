@@ -25,7 +25,7 @@ Get the currently running gameversion from the engine. This is only useful if yo
 qboolean trap_MVAPI_ControlFixes(mvfix_t fixes);
 ```
 
-Turns exploit- and bug-fixes in the engine on and off. This can be used to implement better fixes then what is possible from on the engines scope. `fixes` is a bitvalue which is expected to be a list of OR conjugated `mvfix_t` entries. Every call to this function overwrites previous calls.
+Turns exploit- and bug-fixes in the engine on and off. This can be used to implement better fixes then what is possible from on the engines scope. `fixes` is a bitvalue which is expected to be a list of bitwise conjugated `mvfix_t` entries. Every call to this function overwrites previous calls. See [MVAPI Fixes section](#mvapi-fixes) for a list of `mvfix_t` values.
 Returns qfalse on success and qtrue on failure.
 
 Example:
@@ -109,6 +109,20 @@ VMCalls available with this API-Level.
 
 ## MVAPI_RECV_CONNECTIONLESSPACKET
 See [MVAPI_GET_CONNECTIONLESSPACKET](#mvapi_get_connectionlesspacket)
+
+# MVAPI Fixes
+See [[Cvars]] page for bug descriptions.
+
+| Flag                    | game                    | cgame                   | ui                      |
+| ----------------------- | :---------------------: | :---------------------: | :---------------------: |
+| MVFIX_NAMECRASH         | :ballot_box_with_check: |                         |                         |
+| MVFIX_FORCECRASH        | :ballot_box_with_check: |                         |                         |
+| MVFIX_GALAKING          | :ballot_box_with_check: |                         |                         |
+| MVFIX_BROKENMODEL       | :ballot_box_with_check: |                         |                         |
+| MVFIX_TURRETCRASH       | :ballot_box_with_check: |                         |                         |
+| MVFIX_CHARGEJUMP        | :ballot_box_with_check: |                         |                         |
+| MVFIX_SPEEDHACK         | :ballot_box_with_check: |                         |                         |
+| MVFIX_WPGLOWING         |                         | :ballot_box_with_check: |                         |
 
 # Data Structures
 ## mvsharedEntity_t
