@@ -24,4 +24,4 @@
 * [[API Overview]]
   * [[API Level 1]]
   * [[API Level 2]]
-  * [[API Level 3 (draft)]]
+  * [[API Level 3]]
