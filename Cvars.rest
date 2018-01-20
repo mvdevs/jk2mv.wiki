@@ -2,6 +2,8 @@
 
 .. Keep this file in sync with wiki entries
 
+.. Keep this file in sync with wiki entries
+
 ======================
 New and Modified Cvars
 ======================
@@ -11,6 +13,23 @@ New and Modified Cvars
 :Default: "0"
 :Description:
    Enable / Disable old "busy" game loop using 100% CPU time.
+
+..
+
+:Name: com_debugMessage
+:Values: "0", "1"
+:Default: "0"
+:Description:
+   Print warnings about field overflows in network messages. Useful
+   for debugging modules.
+
+..
+
+:Name: com_timestamps
+:Values: "0", "1"
+:Default: "1"
+:Description:
+   Print timestamps in qconsole.log and system console.
 
 -----------
 Client-Side
@@ -112,6 +131,15 @@ Client-Side
 
 ..
 
+:Name: mv_apienabled
+:Values: "0", "1", "2", "3"
+:Default: Max supported MVAPI level
+:Description:
+   Max MVAPI level modules can use. 0 disables MVAPI SysCalls
+   completely.
+
+..
+
 :Name: mv_consoleShiftRequirement
 :Values: "0", "1", 2
 :Default: "1"
@@ -122,7 +150,7 @@ Client-Side
 
 ..
 
-:Name: mv_coloredTextShadows
+:Name: mv_nameShadows
 :Values: "0", "1", 2
 :Default: "2"
 :Description:
@@ -170,7 +198,7 @@ Client-Side
 :Values: "0", "1"
 :Default: "0"
 :Description:
-   Enable / Disable dynamic glow effect know from JK:JA.
+   Enable / Disable dynamic glow effect.
 
 ..
 
@@ -237,6 +265,16 @@ Client-Side
 Server-Side
 -----------
 
+:Name: mv_apiConnectionless
+:Valid: "0", "1"
+:Default: "1"
+:Description:
+   Controls if game module may use MVAPI 1 to receive and send
+   connectionless packets with arbitrary source and destination. When
+   disabled SysCalls always return qtrue as if error occured.
+
+..
+
 :Name: mv_serverversion
 :Valid: "auto", "1.04", "1.03", "1.02"
 :Default: "1.04"
@@ -271,6 +309,15 @@ Server-Side
    file server. Note that clients also need at least JK2MV 1.1 in case
    you are using a URL. Older JK2MV versions will not detect the
    availability of HTTP Downloads in this case.
+
+..
+
+:Name: sv_maxOOBRate
+:Valid: 1-1000
+:Default: "20"
+:Description:
+   Max out-of-bound requests handled per second. Increasing rate
+   improves server responsiveness at the cost of higher CPU usage.
 
 ..
 
@@ -344,6 +391,46 @@ Server-Side
 :Description:
    Prevents spectators from stealing saber.
 
+..
+
+:Name: mv_fixplayerghosting
+:Valid: "0", "1"
+:Default: "1"
+:Description:
+   Prevents "player ghosting" bug, where players can freely walk
+   through affected player.
+
+..
+
+:Name: sv_hibernateTime
+:Values: Integer >= 0
+:Default: "0"
+:Description:
+   Switches the server to a hibernation mode in which it
+   uses less CPU power when no player is connected.
+   The value is the time in milliseconds after which it automatically
+   switches to the said state when the last player disconnected from the server.
+   The value zero disables hibernation mode.
+
+..
+
+:Name: sv_hibernateFps
+:Values: Integer >= 1
+:Default: "5"
+:Description:
+   The fps to use while the server is in hibernation mode.
+
+..
+
+:Name: sv_floodProtect
+:Values: Integer >= 0
+:Default: "3"
+:Description:
+   | 0: Disable flood protection.
+   | 1: Original flood protection - 1 client command per second.
+   | 2+: Relaxed flood protection - Allow sv_floodProtect commands
+   at once (burst), after this 1 command per second (rate).
+
 ==================
 Undocumented Cvars
 ==================
@@ -351,7 +438,7 @@ Undocumented Cvars
 * com_maxfpsMinimized
 * com_maxfpsUnfocused
 * in_nograb
-* mv_apiEnabled (ROM)
+* mv_coloredTextShadows
 * net_dropsim (dev cvar)
 * net_enabled
 * r_allowsoftwaregl
