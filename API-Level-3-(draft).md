@@ -11,6 +11,21 @@ SysCalls available with this API-Level.
 | [MVAPI_R_ADDREFENTITYTOSCENE2](#mvapi_r_addrefentitytoscene2)       | 706    | -707   |                          | :ballot_box_with_check:  | :ballot_box_with_check: |
 | [MVAPI_SETVIRTUALSCREEN](#mvapi_setvirtualscreen)                   | 707    | -708   |                          | :ballot_box_with_check:  | :ballot_box_with_check: |
 
+## MVAPI_FS_FLOCK
+```C
+int trap_FS_FLock(fileHandle_t h, flockCmd_t cmd, qboolean nb);
+```
+
+Apply or remove an advisory lock on an open file. This is a rudimentary IPC (Inter-Process Communication) mean for synchronization of file read/write access between JK2MV processes. The argument `cmd` is one of following:
+
+| Command    | Description |
+| ---        | :--- |
+| FLOCK_SH   | Shared lock – multiple processes may apply this lock simultaneously. Used for reading. |
+| FLOCK_EX   | Exclusive lock – only one process may hold an exclusive lock. Used for writing.        |
+| FLOCK_UN   | Unlock – remove an existing lock held by this process.                                 |
+
+`nb` argument specifies if syscall should be blocking or non-blocking. A blocking syscall returns only when a resource becomes available. Non-blocking call returns -1 immediately if another process prevents us from acquiring a lock. Return value of 0 means succcess and -1 means failure. The lock is advisory, meaning that it doesn't physically prevent a mod from using a file regardless if it's locked or not. Keep in mind that using the blocking version of the syscall is susceptible to deadlocks. One fail-safe way to avoid such issues is to never acquire a lock on more that one file at a time, or not use a blocking variant of the syscall. For more information on process synchronization strategies and issues, refer to programming literature.
+
 ## MVAPI_R_ADDREFENTITYTOSCENE2
 ```C
 void trap_R_AddRefEntityToScene2(const refEntity_t *re);
