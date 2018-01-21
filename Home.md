@@ -12,7 +12,7 @@ Main Features:
 * Support for modern screen resolutions
 * Fixes for all known security bugs
 * Minimizer: Press the Windows key in fullscreen mode to minimize.
-* Press Alt+Tab to quickly switch fullscreen mode
+* Press Alt+Enter to quickly switch fullscreen mode
 * Improved gamma correction
 * High resolution fonts
 * AVI demo recording
