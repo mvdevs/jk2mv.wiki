@@ -1,6 +1,9 @@
 Commands
 ========
 
+flushFiles
+  Flush all output streams. Can be used to update qconsole.log and games.log.
+
 minimize
   Minimize JK2MV window to system tray.
 
