@@ -17,6 +17,10 @@ saveLastDemo [name]
   Save permanently last recorded auto demo. If there is *name* argument
   it will be used as file name.
 
+silent [command]
+  Command will be executed silently, without writing anything to console.
+  For example ``\silent vid_restart`` or ``\silent screenshot``.
+
 stopvideo
   Stop capturing demo.
 
