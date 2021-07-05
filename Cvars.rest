@@ -2,8 +2,6 @@
 
 .. Keep this file in sync with wiki entries
 
-.. Keep this file in sync with wiki entries
-
 ======================
 New and Modified Cvars
 ======================
@@ -30,6 +28,24 @@ New and Modified Cvars
 :Default: "1"
 :Description:
    Print timestamps in qconsole.log and system console.
+
+..
+
+:Name: fs_forcegame
+:Values: Foldername
+:Default: "" (Not set)
+:Description:
+   Overrides the active folder, allowing a server/client to store configs and
+   other data in a specific folder independent of the active mod (``fs_game``).
+   All new configs, screenshots, demos, etc. stored by the game end up in the
+   specified folder. This folder may also be "base".
+
+   Load order:
+
+   | ``base``
+   | ``fs_basegame cvar``
+   | ``fs_game cvar``
+   | ``fs_forcegame cvar``
 
 -----------
 Client-Side
@@ -202,6 +218,15 @@ Client-Side
 
 ..
 
+:Name: r_environmentMapping
+:Values: "0", "1"
+:Default: "1"
+:Description:
+   Disable environment mapping for better performance on low-end
+   machines.
+
+..
+
 :Name: r_ext_multisample
 :Values: "0", "2", "4", "8", "16"
 :Default: "0"
@@ -261,200 +286,18 @@ Client-Side
    quality video drivers. Small negative values (eg "-0.2") can help
    with distant textures appearing blurry.
 
------------
-Server-Side
------------
+..
 
-:Name: mv_apiConnectionless
-:Valid: "0", "1"
+:Name: s_muteWhenMinimized
+:Values: "0", "1"
 :Default: "1"
 :Description:
-   Controls if game module may use MVAPI 1 to receive and send
-   connectionless packets with arbitrary source and destination. When
-   disabled SysCalls always return qtrue as if error occured.
+   Mute all sounds when client window is minimized.
 
 ..
 
-:Name: mv_serverversion
-:Valid: "auto", "1.04", "1.03", "1.02"
-:Default: "1.04"
-:Description:
-   Decides which gameversion the server will run on. "auto" will host
-   a 1.04 server if assets5.pk3 is found, 1.03 if assets2.pk3
-   is available and if only assets0.pk3 and assets1.pk3 can be found
-   it will host a 1.02 server. *Make sure you have only mods
-   compatible with the hosted gameversion in your base/mod directory.
-   The dedicated server expects you to know what you are doing.*
-
-..
-
-:Name: mv_httpdownloads
-:Valid: "0", "1"
-:Default: "0"
-:Description:
-   Switches http downloads on and off.
-
-..
-
-:Name: mv_httpserverport
-:Valid: 0-65535 (TCP Port), Any URL (http://...)
-:Default: "0"
-:Description:
-   If a number is provided it decides on which TCP port the builtin
-   HTTP-Server will listen on. If set to zero it will automatically
-   choose a port between 18200 and 18215, trying every single one till
-   it finds an unused port. Make sure that this port is opened in your
-   Firewall / NAT. Since JK2MV 1.1 external HTTP Servers are
-   supported. The URL should point to the GameData directory of your
-   file server. Note that clients also need at least JK2MV 1.1 in case
-   you are using a URL. Older JK2MV versions will not detect the
-   availability of HTTP Downloads in this case.
-
-..
-
-:Name: sv_maxOOBRate
-:Valid: 1-1000
-:Default: "20"
-:Description:
-   Max out-of-bound requests handled per second. Increasing rate
-   improves server responsiveness at the cost of higher CPU usage.
-
-..
-
-:Name: mv_fixnamecrash
-:Valid: "0", "1"
+:Name: s_muteWhenUnfocused
+:Values: "0", "1"
 :Default: "1"
 :Description:
-   Blocks the use of chars from the extended ASCII table which can
-   cause a crash if used correctly.
-
-..
-
-:Name: mv_fixforcecrash
-:Valid: "0", "1"
-:Default: "1"
-:Description:
-   Blocks the use of malformed forceconfig strings which can cause a
-   crash if used correctly.
-
-..
-
-:Name: mv_fixgalaking
-:Valid: "0", "1"
-:Default: "1"
-:Description:
-   Blocks the use of "galak_mech" as a playermodel on the serverside
-   so legacy clients will not crash. Only useful in 1.02 mode.
-
-..
-
-:Name: mv_fixbrokenmodels
-:Valid: "0", "1"
-:Default: "1"
-:Description:
-   Blocks the use of "kyle/fpls" and "morgan" as a playermodel. These
-   models have invisible parts and thus are some kind of ghosting.
-   Only useful in 1.02 mode.
-
-..
-
-:Name: mv_fixturretcrash
-:Valid: "0", "1"
-:Default: "1"
-:Description:
-   Removes all blaster missiles from the game before hitting the
-   engine limit to prevent players from crashing a server with the
-   turret/sentry.
-
-..
-
-:Name: mv_blockchargejump
-:Valid: "0", "1"
-:Default: "1"
-:Description:
-   Blocks a hack which can be used to jump higher then normally
-   possible.
-
-..
-
-:Name: mv_blockspeedhack
-:Valid: "0", "1"
-:Default: "1"
-:Description:
-   Blocks the speedhack which can be used to run faster.
-
-..
-
-:Name: mv_fixsaberstealing
-:Valid: "0", "1"
-:Default: "1"
-:Description:
-   Prevents spectators from stealing saber.
-
-..
-
-:Name: mv_fixplayerghosting
-:Valid: "0", "1"
-:Default: "1"
-:Description:
-   Prevents "player ghosting" bug, where players can freely walk
-   through affected player.
-
-..
-
-:Name: sv_hibernateTime
-:Values: Integer >= 0
-:Default: "0"
-:Description:
-   Switches the server to a hibernation mode in which it
-   uses less CPU power when no player is connected.
-   The value is the time in milliseconds after which it automatically
-   switches to the said state when the last player disconnected from the server.
-   The value zero disables hibernation mode.
-
-..
-
-:Name: sv_hibernateFps
-:Values: Integer >= 1
-:Default: "5"
-:Description:
-   The fps to use while the server is in hibernation mode.
-
-..
-
-:Name: sv_floodProtect
-:Values: Integer >= 0
-:Default: "3"
-:Description:
-   | 0: Disable flood protection.
-   | 1: Original flood protection - 1 client command per second.
-   | 2+: Relaxed flood protection - Allow sv_floodProtect commands
-   at once (burst), after this 1 command per second (rate).
-
-==================
-Undocumented Cvars
-==================
-
-* com_maxfpsMinimized
-* com_maxfpsUnfocused
-* in_nograb
-* mv_coloredTextShadows
-* net_dropsim (dev cvar)
-* net_enabled
-* r_allowsoftwaregl
-* r_convertModelBones
-* r_loadSkinsJKA
-* r_noborder
-* r_centerWindow
-* s_sdlBits
-* s_sdlSpeed
-* s_sdlChannels
-* s_sdlDevSamps
-* s_sdlMixSamps
-
-=============
-Other Changes
-=============
-
-* cl_avidemo replaced by cl_aviFrameRate
-* cl_conspeed renamed to con_speed
+   Mute all sounds when client window is unfocused.
