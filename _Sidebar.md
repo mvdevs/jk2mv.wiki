@@ -10,6 +10,7 @@
 
 **Server**
 * [[Server Hosting]]
+* [[Server Hosting FAQ]]
 * [[HTTP Downloads]]
 * [[PK3 Referencing]]
 
