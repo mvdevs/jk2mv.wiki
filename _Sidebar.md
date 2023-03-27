@@ -21,7 +21,7 @@
 * [[PK3 Loading Rules]]
 
 **Development**
-* [[FAQ]]
+* [[Development FAQ]]
 * [[VM Profiler]]
 * [[API Overview]]
   * [[API Level 1]]
